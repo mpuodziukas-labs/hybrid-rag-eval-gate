@@ -1,0 +1,30 @@
+D01	The gateway terminates TLS and routes public requests to internal services. It enforces per-client rate limits before forwarding.
+D02	The auth service issues session tokens and rotates signing keys every week. Expired tokens are rejected at the gateway.
+D03	The ledger records every balance change as an append-only entry. Entries are never edited, only reversed by a new entry.
+D04	Billing generates invoices at month end from ledger entries. Failed card charges are retried three times over five days.
+D05	Search indexes catalog items nightly and serves ranked results. Typo tolerance uses edit distance one.
+D06	The catalog stores product names, sizes and photos. Photos are resized when an item is first published.
+D07	The notifier sends push messages and hands email work to the mailer. Quiet hours suppress pushes between night and morning.
+D08	The mailer renders templates and sends email through a relay. Bounced addresses are suppressed after two hard bounces.
+D09	The scheduler runs timed jobs such as nightly index builds and month end invoice runs. Missed jobs are run once on recovery.
+D10	Reports builds weekly summaries for managers from search statistics. Summaries are stored as plain tables.
+D11	On-call engineers rotate weekly. The primary acknowledges a page within the agreed window or the secondary is paged.
+D12	An incident review is written within one week of any outage. The review lists timeline, cause and follow-up actions.
+D13	Deployments go out on weekdays only. A change is rolled back when the error counter rises after release.
+D14	Database backups are copied to a second region every night. Restore drills are held each quarter.
+D15	Access to production data requires a ticket and a second approver. Approvals expire after one day.
+D16	New engineers get a laptop, an account and a buddy on the first day. The first week covers the deploy process.
+D17	Code review expects small changes with a test. Reviewers reply within one working day.
+D18	Logs are kept for thirty days and then deleted. Audit entries are kept longer in cold storage.
+D19	Capacity planning looks at peak requests per minute and adds nodes before the peak season.
+D20	Feature flags let a team switch a change on for a small share of users first. Flags are removed after full rollout.
+D21	Vendor contracts are renewed each year by the finance team after a security questionnaire is completed.
+D22	Travel is booked through the office manager. Economy fares are the default for trips under six hours.
+D23	The office closes on public holidays and the last Friday of the year. Support runs a reduced shift.
+D24	Support tickets are triaged by urgency. Customers with outages get a reply first.
+D25	Pricing tiers are small, standard and large. Annual plans cost less than monthly plans.
+D26	Passwords must be long and are checked against a list of leaked passwords. Hardware keys are required for admins.
+D27	Interface text is translated into five languages. Dates and currency follow the viewer locale.
+D28	The mobile app keeps the last catalog page on the device so browsing works offline. Sync runs when the network returns.
+D29	Product analytics events are batched and sent every minute. Events carry no personal names.
+D30	Glossary: a region is a data center group, a team owns services, and a service is a deployable unit.

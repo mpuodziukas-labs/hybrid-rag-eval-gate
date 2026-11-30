@@ -1,0 +1,217 @@
+FFF.FF.F.FF..F                                                           [100%]
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_hostile.py ____________________
+ImportError while importing test module '<repo>/tests/test_hostile.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+<python>/lib/python3.11/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_hostile.py:11: in <module>
+    import router  # noqa: E402
+    ^^^^^^^^^^^^^
+E   ModuleNotFoundError: No module named 'router'
+=================================== FAILURES ===================================
+____________________________ test_verify_all_green _____________________________
+
+    def test_verify_all_green():
+        r = run("verify.py")
+        m = re.fullmatch(r"VERIFY (\d+)/(\d+)", last(r))
+>       assert m, r.stdout
+E       AssertionError: 
+E       assert None
+
+tests/test_gate.py:34: AssertionError
+________________________ test_verify_independent_of_cwd ________________________
+
+tmp_path = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_verify_independent_of_cwd0')
+
+    def test_verify_independent_of_cwd(tmp_path):
+        r = run("verify.py", cwd=tmp_path)
+>       assert r.returncode == 0 and re.fullmatch(r"VERIFY (\d+)/\1", last(r)), r.stdout
+E       AssertionError: 
+E       assert (2 == 0)
+E        +  where 2 = CompletedProcess(args=['python3', '-I', '<repo>...file '<repo>/verify.py': [Errno 2] No such file or directory\n").returncode
+
+tests/test_gate.py:41: AssertionError
+_________________________ test_every_mutant_is_killed __________________________
+
+    def test_every_mutant_is_killed():
+        r = run("mutate.py")
+        m = re.fullmatch(r"mutants killed (\d+)/(\d+)", last(r))
+>       assert m, r.stdout
+E       AssertionError: 
+E       assert None
+
+tests/test_gate.py:47: AssertionError
+______________ test_baseline_is_written_by_the_tool_and_verifies _______________
+
+tmp_path = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_baseline_is_written_by_th0')
+
+    def test_baseline_is_written_by_the_tool_and_verifies(tmp_path):
+        c = clone(tmp_path)
+>       (c / "baseline.json").unlink()
+
+tests/test_gate.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_baseline_is_written_by_th0/repo/baseline.json')
+missing_ok = False
+
+    def unlink(self, missing_ok=False):
+        """
+        Remove this file or link.
+        If the path is a directory, use rmdir() instead.
+        """
+        try:
+>           os.unlink(self)
+E           FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/pytest-of-user/pytest-20851/test_baseline_is_written_by_th0/repo/baseline.json'
+
+<python>/lib/python3.11/pathlib.py:1147: FileNotFoundError
+_________________________ test_missing_baseline_fails __________________________
+
+tmp_path = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_missing_baseline_fails0')
+
+    def test_missing_baseline_fails(tmp_path):
+        c = clone(tmp_path)
+>       (c / "baseline.json").unlink()
+
+tests/test_gate.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_missing_baseline_fails0/repo/baseline.json')
+missing_ok = False
+
+    def unlink(self, missing_ok=False):
+        """
+        Remove this file or link.
+        If the path is a directory, use rmdir() instead.
+        """
+        try:
+>           os.unlink(self)
+E           FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/pytest-of-user/pytest-20851/test_missing_baseline_fails0/repo/baseline.json'
+
+<python>/lib/python3.11/pathlib.py:1147: FileNotFoundError
+_______________________ test_hand_edited_baseline_fails ________________________
+
+tmp_path = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_hand_edited_baseline_fail0')
+
+    def test_hand_edited_baseline_fails(tmp_path):
+        c = clone(tmp_path)
+>       b = json.loads((c / "baseline.json").read_text(encoding="utf-8"))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<python>/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_hand_edited_baseline_fail0/repo/baseline.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/pytest-of-user/pytest-20851/test_hand_edited_baseline_fail0/repo/baseline.json'
+
+<python>/lib/python3.11/pathlib.py:1044: FileNotFoundError
+____________________ test_regression_is_caught_by_the_gate _____________________
+
+tmp_path = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_regression_is_caught_by_t0')
+
+    def test_regression_is_caught_by_the_gate(tmp_path):
+        c = clone(tmp_path)
+        p = c / "corpus" / "docs.tsv"
+        p.write_text(p.read_text(encoding="utf-8").replace(
+            "Restore drills are held each quarter.",
+            "Restore drills are held each quarter. " + "Extra filler sentence about drills. " * 40), encoding="utf-8")
+        r = run("verify.py", root=c)
+>       assert r.returncode != 0 and "context_chars" in r.stdout
+E       assert (2 != 0 and 'context_chars' in '')
+E        +  where 2 = CompletedProcess(args=['python3', '-I', '<tmp>/pytest-of-user/pytest-20851/test_regression_is_caught_by_t0/repo/verify.py': [Errno 2] No such file or directory\n").returncode
+E        +  and   '' = CompletedProcess(args=['python3', '-I', '<tmp>/pytest-of-user/pytest-20851/test_regression_is_caught_by_t0/repo/verify.py': [Errno 2] No such file or directory\n").stdout
+
+tests/test_gate.py:110: AssertionError
+_______________ test_write_baseline_refuses_when_a_case_is_wrong _______________
+
+tmp_path = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_write_baseline_refuses_wh0')
+
+    def test_write_baseline_refuses_when_a_case_is_wrong(tmp_path):
+        c = clone(tmp_path)
+>       before = (c / "baseline.json").read_text(encoding="utf-8")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<python>/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<tmp>/pytest-of-user/pytest-20851/test_write_baseline_refuses_wh0/repo/baseline.json')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/pytest-of-user/pytest-20851/test_write_baseline_refuses_wh0/repo/baseline.json'
+
+<python>/lib/python3.11/pathlib.py:1044: FileNotFoundError
+______________ test_no_timing_cost_or_token_assertions_in_sources ______________
+
+    def test_no_timing_cost_or_token_assertions_in_sources():
+        for name in ["router.py", "verify.py", "mutate.py"]:
+>           text = (ROOT / name).read_text(encoding="utf-8").lower()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_gate.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<python>/lib/python3.11/pathlib.py:1058: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('<repo>/router.py')
+mode = 'r', buffering = -1, encoding = 'utf-8', errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '<repo>/router.py'
+
+<python>/lib/python3.11/pathlib.py:1044: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_gate.py::test_verify_all_green - AssertionError: 
+FAILED tests/test_gate.py::test_verify_independent_of_cwd - AssertionError: 
+FAILED tests/test_gate.py::test_every_mutant_is_killed - AssertionError: 
+FAILED tests/test_gate.py::test_baseline_is_written_by_the_tool_and_verifies
+FAILED tests/test_gate.py::test_missing_baseline_fails - FileNotFoundError: [...
+FAILED tests/test_gate.py::test_hand_edited_baseline_fails - FileNotFoundErro...
+FAILED tests/test_gate.py::test_regression_is_caught_by_the_gate - assert (2 ...
+FAILED tests/test_gate.py::test_write_baseline_refuses_when_a_case_is_wrong
+FAILED tests/test_gate.py::test_no_timing_cost_or_token_assertions_in_sources
+ERROR tests/test_hostile.py
+9 failed, 5 passed, 1 error in 0.92s
