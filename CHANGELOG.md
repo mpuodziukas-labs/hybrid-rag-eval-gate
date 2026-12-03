@@ -4,3 +4,4 @@
 |---|---|
 | 2026-11-29 | Initial: three-tier router, golden set, baseline gate with tolerance, mutation check, hostile tests, CI |
 | 2026-12-02 | Hidden characters in source and tests written as visible escapes; README adds an honesty statement and two limits (growth-only gate, tolerance checks on one case) |
+| 2026-12-02 | Workflow file renamed to ci.yml; content unchanged |
