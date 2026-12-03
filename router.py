@@ -27,7 +27,7 @@ STOPWORDS = frozenset(
     "a an the of to in on at for is are was be do does did what which who whom how when where "
     "why and or it its that this with by from as after before not".split()
 )
-ZERO_WIDTH = re.compile("[​‌‍‎‏⁠﻿­‪-‮⁦-⁩]")
+ZERO_WIDTH = re.compile("[\u200b\u200c\u200d\u200e\u200f\u2060\ufeff\u00ad\u202a-\u202e\u2066-\u2069]")
 NON_WORD = re.compile(r"[\W_]+")
 
 

@@ -337,7 +337,7 @@ def held_out(cases, base):
                 bad.append(f"{c['id']}: {problems[0]}")
         check(f"held-out {name} variants route like their golden case ({n} cases)", n > 0 and not bad,
               "; ".join(bad[:3]))
-    zw = "​‌‍‎‏⁠﻿­‪‫‬‭‮⁦⁧⁨⁩"
+    zw = "\u200b\u200c\u200d\u200e\u200f\u2060\ufeff\u00ad\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
     miss = [hex(ord(z)) for z in zw if r.route("how long are lo" + z + "gs kept")["reason"] != "CACHE_HIT"]
     check(f"each of {len(zw)} listed zero-width characters inside a word is ignored", not miss, " ".join(miss))
 

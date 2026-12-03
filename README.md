@@ -42,6 +42,10 @@ Tiers and reason codes: `cache` / `CACHE_HIT`; `graph` / `GRAPH_HIT` or `NO_EDGE
 
 There is no tokenizer and no price list in this repo, so any token or dollar figure would be invented. `context_chars` is the measured length of the text that would be sent to a reader: the cached answer, the walked edges written as lines, or the joined top-k doc texts. It moves in the same direction as tokens and cost for the same text, which is enough to catch "retrieval got bigger". It is a proxy, and the repo makes no claim about real tokens or spend. Hops count graph edges walked or retrieval calls made. There is no timing check anywhere, because wall time depends on load.
 
+## Honesty Statement
+
+The corpus, graph, cache and golden questions are synthetic and were written for this repository. No model, no network and no API key is used. The case, check and mutant counts above are the printed output of the commands shown, nothing more. No production or client data was used.
+
 ## Limitations
 
 - Retrieval is lexical (BM25 over whitespace tokens, no stemming), not embeddings. A paraphrase with no shared words misses; case `p01` shows one that still lands because it shares two words.
@@ -49,6 +53,8 @@ There is no tokenizer and no price list in this repo, so any token or dollar fig
 - No model answers are generated or judged. Cache and graph answers are strings from data files; retrieval returns doc ids, not an answer.
 - `context_chars` is a proxy, not tokens or cost. A smaller context can still hold the wrong evidence; the gate only stops it from growing.
 - The baseline is generated from the router under test, so the gate shows no regression against it, not that the baseline is a good target. The tolerance is a constant in `verify.py`; widening it is a visible diff, and the gate's own checks fail if it is widened enough to miss a doubled context.
+- The gate flags growth only: more hops or a larger context than the baseline. A cheaper response that carries worse evidence passes unless its tier or answer changes.
+- The gate's own tolerance checks run on one retrieval case. They test the comparison logic, not every case.
 - The mutation check applies a hand-picked list of single changes. It shows the gate notices those, not every possible change.
 - The baseline digest is a plain SHA-256 with no key. Someone who edits an entry and recomputes the digest and the golden hash produces a baseline the gate accepts. The gate trusts whoever can write `baseline.json`, so review that file in the diff.
 - The held-out checks run three fixed rewrites: upper case, extra whitespace and punctuation, and word order for retrieval cases. A router that memorizes the golden queries fails them. One that handles those three rewrites but still fits the golden set is not caught.

@@ -39,7 +39,7 @@ def code_of(fn, *a, **kw):
 # ---- query-level hostility
 
 def test_empty_and_blank_queries(r):
-    for q in ["", "   ", "\t\n", "​​", " ​ ?! ", "...", "  "]:
+    for q in ["", "   ", "\t\n", "\u200b\u200b", " \u200b ?! ", "...", "\u00a0\u00a0"]:
         out = r.route(q)
         assert out["tier"] == "none" and out["reason"] == "EMPTY_QUERY", q
         assert out["hops"] == 0 and out["context_chars"] == 0 and out["answer"] is None
@@ -66,7 +66,7 @@ def test_wrong_types(r, bad):
 
 
 def test_zero_width_inside_entity_resolves_to_the_real_entity(r):
-    out = r.route("who owns led​ger")
+    out = r.route("who owns led\u200bger")
     assert out["tier"] == "graph" and out["answer"] == "team-cirrus"
 
 
@@ -170,7 +170,7 @@ def test_duplicate_cache_key_exact_and_normalized(tmp_path):
     append(d / "cache.tsv", "how long are logs kept\tninety days\n")
     assert code_of(router.load_corpus, d) == "DUPLICATE_CACHE_KEY"
     d2 = copy_corpus(tmp_path / "b")
-    append(d2 / "cache.tsv", "HOW  LONG are logs kept?\tninety days\n")
+    append(d2 / "cache.tsv", "HOW  LONG are\u00a0logs kept?\tninety days\n")
     assert code_of(router.load_corpus, d2) == "DUPLICATE_CACHE_KEY"
 
 

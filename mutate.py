@@ -32,7 +32,7 @@ MUTANTS = [
     ("normalization removed", "router.py",
      'return " ".join(t.split())', "return text"),
     ("soft hyphen no longer stripped", "router.py",
-     "‏⁠﻿­", "‏⁠﻿"),
+     "\\u200f\\u2060\\ufeff\\u00ad", "\\u200f\\u2060\\ufeff"),
     ("NFKC step removed", "router.py",
      't = unicodedata.normalize("NFKC", text)', "t = text"),
     ("zero-width strip removed", "router.py",
