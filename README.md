@@ -2,6 +2,8 @@
 
 Proves: a router that picks cache, graph or lexical retrieval per query, with measured hops and context size on every response, is held to a committed baseline by a gate that fails on a wrong tier, a wrong answer, a missing relevant doc, or more hops or context than the baseline allows. Verify in 60s: `python3 verify.py`
 
+Requirements: Python 3, pytest.
+
 All data in this repo is synthetic: the docs, the graph and the cache are invented, and no model, network or API key is used. Deterministic code stands in for every model.
 
 This repo covers the per-query router and the regression gate. It does not compare cache, graph and plain retrieval on one corpus.
@@ -19,6 +21,14 @@ python3 -m pytest -q -p no:cacheprovider tests/
 ```
 
 `verify.py` prints the tolerance it applies on its first line, one line per check, and `VERIFY N/N` last. It exits 1 on any miss. Current results: `VERIFY 93/93`, `mutants killed 39/39`, `53 passed`. The golden set has 48 cases (`golden/cases.tsv`, count it with `wc -l`).
+
+The last line of the gate output:
+
+<!-- results:start -->
+```text
+VERIFY 93/93
+```
+<!-- results:end -->
 
 `baseline.json` is written only by `--write-baseline`. It holds, per golden case, the tier, hops and context_chars the router produced, plus a digest of those entries and a hash of the golden file. A missing, empty, malformed, stale (golden file changed) or hand-edited baseline is a FAIL, where a hand edit is caught when the digest no longer matches the entries.
 

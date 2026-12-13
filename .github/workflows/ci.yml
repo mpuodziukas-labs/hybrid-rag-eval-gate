@@ -23,14 +23,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Verify (golden set, baseline, gate checks)
-        run: python3 verify.py
-
-      - name: Mutation check
-        run: python3 mutate.py
-
       - name: Install pytest (pinned)
         run: pip install pytest==9.0.3
 
-      - name: Run pytest
-        run: python3 -m pytest -q -p no:cacheprovider tests/
+      - name: Tests and verify
+        run: make test
+
+      - name: README results line matches the code
+        run: make check
+
+      - name: Mutation check
+        run: make mutants

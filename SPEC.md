@@ -32,3 +32,12 @@ A skeptic would say: retrieval is lexical, so a paraphrase with no shared words 
 - A team widens the tolerance or regenerates the baseline after every red run, so the gate never fails. Mitigation: the baseline is written only when every case is correct, carries a digest, and the tolerance is a printed constant in `verify.py`; a loosened tolerance is a visible diff.
 - A new question form is added to the router and starts catching prose, sending it to the graph with a confident wrong answer. Mitigation: the prose cases in the golden set fix tier and answer, and the substring mutant proves they would notice.
 - Graph or cache data grows a duplicate or a near-duplicate (case variant, NBSP padding) and a lookup silently picks one. Mitigation: loaders reject duplicates after normalization with a named code, and verify plants each defect on every run.
+
+## Commands
+
+| step | command | what it proves |
+|---|---|---|
+| oracle | `python3 verify.py` | every golden case, the baseline gate and the gate's own teeth checks pass, last line `VERIFY N/N` |
+| test suite | `make test` | the gate and the pytest suite pass on the working tree and in a fresh clone |
+| mutation pass | `make mutants` | each planted router or gate change turns verify RED, last line `mutants killed K/K` |
+| results block | `make check` | the README results line equals what `report.py` prints from a fresh run |
