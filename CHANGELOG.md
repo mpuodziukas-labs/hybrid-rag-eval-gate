@@ -7,5 +7,6 @@
 | 2026-12-02 | Workflow file renamed to ci.yml; content unchanged |
 | 2026-12-13 | feat: add make targets and spec: Makefile with test, mutants, regen and check; README results line regenerated from verify.py; SPEC.md command table |
 ## Unreleased
+- docs: quickstart and selftest entry point
 - docs: plain wording in README (2026-12-14)
 

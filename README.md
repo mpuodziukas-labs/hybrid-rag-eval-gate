@@ -32,6 +32,10 @@ VERIFY 93/93
 
 `baseline.json` is written only by `--write-baseline`. It holds, per golden case, the tier, hops and context_chars the router produced, plus a digest of those entries and a hash of the golden file. A missing, empty, malformed, stale (golden file changed) or hand-edited baseline is a FAIL, where a hand edit is caught when the digest no longer matches the entries.
 
+## Selftest
+
+`make selftest` runs the planted-bug check: each planted bug must make the tests fail.
+
 ## What is checked
 
 | Check | Where | Fails when |
