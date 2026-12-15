@@ -1,6 +1,6 @@
 # hybrid-rag-eval-gate
 
-Proves: a router that picks cache, graph or lexical retrieval per query, with measured hops and context size on every response, is held to a committed baseline by a gate that fails on a wrong tier, a wrong answer, a missing relevant doc, or more hops or context than the baseline allows. Verify in 60s: `python3 verify.py`
+Shows: a router that picks cache, graph or lexical retrieval per query, with measured hops and context size on every response, is held to a committed baseline by a gate that fails on a wrong tier, a wrong answer, a missing relevant doc, or more hops or context than the baseline allows. Run it in 60s: `python3 verify.py`
 
 Requirements: Python 3, pytest.
 
