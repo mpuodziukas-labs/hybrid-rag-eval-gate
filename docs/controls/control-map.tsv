@@ -1,0 +1,5 @@
+framework	control_id	gate	title
+NIST-AI-RMF	MEASURE 2.1	verify	AI systems evaluated for trustworthy characteristics
+NIST-800-53r5	SA-11	tests	Developer Testing and Evaluation
+NIST-800-53r5	SA-11(7)	mutants	Verify Scope of Testing and Evaluation
+NIST-800-53r5	SI-7	results-block	Software, Firmware, and Information Integrity
